@@ -8,9 +8,18 @@ Click the tray icon for a menu of your distros; open the full window when you wa
 
 ![WslTray window](docs/window.png)
 
-## Download
+## Install
 
-Grab `WslTray.exe` from the [Releases](../../releases) page and run it. The exe is unsigned, so Windows SmartScreen may warn on first launch (More info, then Run anyway).
+With [Scoop](https://scoop.sh):
+
+```powershell
+scoop bucket add nhomble https://github.com/nhomble/scoop-bucket
+scoop install nhomble/wsl-tray
+```
+
+Quit WslTray before running `scoop update wsl-tray`.
+
+Or grab `WslTray.exe` from the [Releases](../../releases) page and run it. The exe is unsigned, so Windows SmartScreen may warn on first launch (More info, then Run anyway).
 
 ## Build
 

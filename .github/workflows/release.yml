@@ -43,3 +43,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "${{ github.ref_name }}" bin\WslTray.exe bin\WslTray.exe.sha256 --title "${{ github.ref_name }}" --generate-notes
+
+  scoop:
+    needs: release
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - uses: nhomble/scoop-bucket/bump@main
+        with:
+          manifest: wsl-tray
+          tag: ${{ github.ref_name }}
+          token: ${{ secrets.SCOOP_BUCKET_TOKEN }}
